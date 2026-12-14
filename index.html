@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Realisasi IKU 1 (AEE PT) — STTM AR Fachruddin Bojonegoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0f4c81;
+      --primary-dark: #0a355c;
+      --primary-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      color: var(--text-main);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 0.83rem;
+      color: var(--text-light);
+    }
+
+    /* Grid Target Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      color: var(--text-main);
+      background: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input.text-input {
+      font-family: inherit;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .unit-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    /* Table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    .prodi-name {
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .prodi-meta {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .table-input {
+      width: 125px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .table-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .table-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .mono-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    tr.total-row {
+      background: #f0f7ff;
+    }
+
+    tr.total-row td {
+      border-bottom: none;
+      border-top: 2px solid #bfdbfe;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    /* Metrics Summary */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card.highlight {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .metric-card.highlight .metric-value {
+      color: var(--primary);
+    }
+
+    .metric-desc {
+      font-size: 0.83rem;
+      color: var(--text-light);
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .badge-success {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+
+    .badge-warning {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Formula Note */
+    .formula-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .formula-box strong {
+      color: var(--text-main);
+    }
+
+    .formula-list {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .formula-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Print Signature Area (Hidden on screen, visible when printed) */
+    .print-signature {
+      display: none;
+      margin-top: 36px;
+      justify-content: flex-end;
+    }
+
+    .signature-box {
+      width: 280px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .signature-space {
+      height: 72px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none;
+      }
+      .header p {
+        color: #333333 !important;
+      }
+      .header-badge {
+        border-color: #333333;
+        color: #000000;
+      }
+      .header-actions, .no-print {
+        display: none !important;
+      }
+      .card, .metric-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .table-input, .field input {
+        border: none;
+        background: transparent;
+        padding: 0;
+      }
+      .print-signature {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <span class="header-badge">IKU 1 — Angka Efisiensi Edukasi Perguruan Tinggi (AEE PT)</span>
+        <h1>STT Muhammadiyah AR Fachruddin Bojonegoro</h1>
+        <p>Kalkulator Realisasi Capaian Kinerja Gabungan Jenjang Sarjana (S1 Informatika &amp; S1 DKV)</p>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-light" onclick="copySummary()">Salin Ringkasan</button>
+        <button type="button" class="btn btn-white" onclick="window.print()">Cetak / Simpan PDF</button>
+      </div>
+    </header>
+
+    <!-- ACUAN MANAJEMEN TARGET -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">1. Parameter Manajemen Target</h2>
+          <p class="card-subtitle">Sesuaikan periode pelaporan, nilai Baseline, dan Target institusi</p>
+        </div>
+        <button type="button" class="btn btn-outline no-print" onclick="resetDefaults()">Reset Contoh</button>
+      </div>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="periode">Periode / Tahun Akademik</label>
+          <input type="text" id="periode" class="text-input" value="2025/2026" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label for="baseline">Baseline (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="baseline" step="0.01" min="0" max="100" value="00.00" oninput="calculate()" />
+            <span class="unit-suffix">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="target">Target (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="target" step="0.01" min="0" max="100" value="00.00" oninput="calculate()" />
+            <span class="unit-suffix">%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT DATA PROGRAM STUDI -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">2. Input Data Mahasiswa &amp; Kelulusan Tepat Waktu</h2>
+          <p class="card-subtitle">Masukkan data sesuai PDDikti (masa tempuh kurikulum standar S1 maksimal 8 semester)</p>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Program Studi</th>
+              <th>Jenjang &amp; AEE Ideal</th>
+              <th class="num">Total Mahasiswa Aktif</th>
+              <th class="num">Lulus Tepat Waktu (&le; 8 Smt)</th>
+              <th class="num">AEE Realisasi Prodi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="prodi-name">S1 Informatika</span>
+                <span class="prodi-meta">Kode Prodi PDDikti: 55201</span>
+              </td>
+              <td>Sarjana (S1) &bull; Ideal 25%</td>
+              <td class="num">
+                <input type="number" id="ifTotal" class="table-input" min="0" step="1" value="140" oninput="calculate()" />
+              </td>
+              <td class="num">
+                <input type="number" id="ifLulus" class="table-input" min="0" step="1" value="25" oninput="calculate()" />
+              </td>
+              <td class="num mono-val" id="ifRate">17,86%</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="prodi-name">S1 Desain Komunikasi Visual</span>
+                <span class="prodi-meta">Kode Prodi PDDikti: 90241</span>
+              </td>
+              <td>Sarjana (S1) &bull; Ideal 25%</td>
+              <td class="num">
+                <input type="number" id="dkvTotal" class="table-input" min="0" step="1" value="80" oninput="calculate()" />
+              </td>
+              <td class="num">
+                <input type="number" id="dkvLulus" class="table-input" min="0" step="1" value="15" oninput="calculate()" />
+              </td>
+              <td class="num mono-val" id="dkvRate">18,75%</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">Total Gabungan Institusi (1 Jenjang S1, n = 1)</td>
+              <td class="num mono-val" id="sumTotal">220</td>
+              <td class="num mono-val" id="sumLulus">40</td>
+              <td class="num mono-val" id="sumRate">18,18%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="validationAlert" class="alert-box">
+        Perhatian: Jumlah mahasiswa lulus tepat waktu tidak boleh melebihi total mahasiswa aktif pada program studi terkait.
+      </div>
+    </section>
+
+    <!-- HASIL PERHITUNGAN -->
+    <section class="metrics-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">Input Realisasi Manajemen Target</div>
+        <div class="metric-value" id="realisasiMain">18,18%</div>
+        <div class="metric-desc" id="deltaBaselineText">+2,18 poin % dari Baseline (16,00%)</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="targetProgressBar" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Status Ketercapaian Target</div>
+        <div id="statusBadge" class="badge-status badge-success">TERCAPAI</div>
+        <div class="metric-value" id="ketercapaianPct">101,01%</div>
+        <div class="metric-desc" id="targetCompareText">Realisasi 18,18% vs Target 18,00%</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Skor AEE PT (vs AEE Ideal S1 25%)</div>
+        <div class="metric-value" id="aeePtNormalized">72,73%</div>
+        <div class="metric-desc">Normalisasi tingkat pencapaian jenjang S1 (n = 1)</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="idealProgressBar" style="width: 72.73%; background: #059669;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATATAN RUMUS -->
+    <section class="formula-box">
+      <strong>Dasar Perhitungan Sesuai Pedoman IKU Perguruan Tinggi:</strong>
+      <ul class="formula-list">
+        <li><strong>Penggabungan Prodi Sejenjang:</strong> Karena S1 Informatika dan S1 DKV berada pada jenjang yang sama (Sarjana / S1), total lulusan tepat waktu kedua prodi dijumlahkan lalu dibagi total mahasiswa aktif gabungan.</li>
+        <li><strong>AEE Realisasi S1:</strong> (Total Lulus Tepat Waktu &divide; Total Mahasiswa Aktif) &times; 100%. Angka ini diinput ke kolom <em>Realisasi (%)</em> pada menu Manajemen Target.</li>
+        <li><strong>AEE PT Ternormalisasi:</strong> (AEE Realisasi S1 &divide; 25%) &times; 100%, dengan 25% sebagai batas AEE Ideal jenjang S1 (masa tempuh standar 8 semester).</li>
+      </ul>
+    </section>
+
+    <!-- TANDA TANGAN CETAK PDF -->
+    <div class="print-signature">
+      <div class="signature-box">
+        <p>Bojonegoro, <span id="printDate"></span></p>
+        <p>Mengetahui,<br />Wakil Ketua I Bidang Akademik</p>
+        <div class="signature-space"></div>
+        <p><strong>_______________________________</strong><br />NBM / NIDN.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Ringkasan berhasil disalin ke clipboard</div>
+
+  <script>
+    const STORAGE_KEY = 'sttm_arf_iku1_data_v1';
+
+    function formatId(num) {
+      return num.toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function saveState() {
+      const state = {
+        periode: document.getElementById('periode').value,
+        baseline: document.getElementById('baseline').value,
+        target: document.getElementById('target').value,
+        ifTotal: document.getElementById('ifTotal').value,
+        ifLulus: document.getElementById('ifLulus').value,
+        dkvTotal: document.getElementById('dkvTotal').value,
+        dkvLulus: document.getElementById('dkvLulus').value
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      try {
+        const state = JSON.parse(saved);
+        if (state.periode !== undefined) document.getElementById('periode').value = state.periode;
+        if (state.baseline !== undefined) document.getElementById('baseline').value = state.baseline;
+        if (state.target !== undefined) document.getElementById('target').value = state.target;
+        if (state.ifTotal !== undefined) document.getElementById('ifTotal').value = state.ifTotal;
+        if (state.ifLulus !== undefined) document.getElementById('ifLulus').value = state.ifLulus;
+        if (state.dkvTotal !== undefined) document.getElementById('dkvTotal').value = state.dkvTotal;
+        if (state.dkvLulus !== undefined) document.getElementById('dkvLulus').value = state.dkvLulus;
+      } catch (e) {
+        console.error('Gagal memuat data tersimpan:', e);
+      }
+    }
+
+    function resetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('periode').value = 'YYYY/YYYY';
+      document.getElementById('baseline').value = '00.00';
+      document.getElementById('target').value = '00.00';
+      document.getElementById('ifTotal').value = '0';
+      document.getElementById('ifLulus').value = '0';
+      document.getElementById('dkvTotal').value = '0';
+      document.getElementById('dkvLulus').value = '0';
+      calculate();
+      showToast('Data dikembalikan ke contoh awal');
+    }
+
+    function calculate() {
+      const baseline = Math.max(0, parseFloat(document.getElementById('baseline').value) || 0);
+      const target = Math.max(0, parseFloat(document.getElementById('target').value) || 0);
+
+      const ifTotalInput = document.getElementById('ifTotal');
+      const ifLulusInput = document.getElementById('ifLulus');
+      const dkvTotalInput = document.getElementById('dkvTotal');
+      const dkvLulusInput = document.getElementById('dkvLulus');
+
+      const ifTotal = Math.max(0, parseInt(ifTotalInput.value, 10) || 0);
+      const ifLulus = Math.max(0, parseInt(ifLulusInput.value, 10) || 0);
+      const dkvTotal = Math.max(0, parseInt(dkvTotalInput.value, 10) || 0);
+      const dkvLulus = Math.max(0, parseInt(dkvLulusInput.value, 10) || 0);
+
+      // Validasi lulusan tidak melebihi total mahasiswa
+      const invalidIf = ifLulus > ifTotal;
+      const invalidDkv = dkvLulus > dkvTotal;
+      ifLulusInput.classList.toggle('invalid', invalidIf);
+      dkvLulusInput.classList.toggle('invalid', invalidDkv);
+      document.getElementById('validationAlert').classList.toggle('show', invalidIf || invalidDkv);
+
+      const ifRate = ifTotal > 0 ? (ifLulus / ifTotal) * 100 : 0;
+      const dkvRate = dkvTotal > 0 ? (dkvLulus / dkvTotal) * 100 : 0;
+
+      const sumTotal = ifTotal + dkvTotal;
+      const sumLulus = ifLulus + dkvLulus;
+      const aeeRealisasi = sumTotal > 0 ? (sumLulus / sumTotal) * 100 : 0;
+      const aeePtNormalized = (aeeRealisasi / 25) * 100;
+      const ketercapaian = target > 0 ? (aeeRealisasi / target) * 100 : 0;
+      const deltaBaseline = aeeRealisasi - baseline;
+
+      // Update tabel
+      document.getElementById('ifRate').textContent = formatId(ifRate) + '%';
+      document.getElementById('dkvRate').textContent = formatId(dkvRate) + '%';
+      document.getElementById('sumTotal').textContent = sumTotal.toLocaleString('id-ID');
+      document.getElementById('sumLulus').textContent = sumLulus.toLocaleString('id-ID');
+      document.getElementById('sumRate').textContent = formatId(aeeRealisasi) + '%';
+
+      // Update kartu metrik
+      document.getElementById('realisasiMain').textContent = formatId(aeeRealisasi) + '%';
+      const sign = deltaBaseline >= 0 ? '+' : '';
+      document.getElementById('deltaBaselineText').textContent =
+        `${sign}${formatId(deltaBaseline)} poin % dari Baseline (${formatId(baseline)}%)`;
+
+      const statusBadge = document.getElementById('statusBadge');
+      const targetBar = document.getElementById('targetProgressBar');
+      const isAchieved = sumTotal > 0 && aeeRealisasi >= target;
+
+      if (isAchieved) {
+        statusBadge.textContent = 'TERCAPAI';
+        statusBadge.className = 'badge-status badge-success';
+        targetBar.style.backgroundColor = '#059669';
+      } else {
+        statusBadge.textContent = 'BELUM TERCAPAI';
+        statusBadge.className = 'badge-status badge-warning';
+        targetBar.style.backgroundColor = '#d97706';
+      }
+
+      document.getElementById('ketercapaianPct').textContent = formatId(ketercapaian) + '%';
+      document.getElementById('targetCompareText').textContent =
+        `Realisasi ${formatId(aeeRealisasi)}% vs Target ${formatId(target)}%`;
+
+      targetBar.style.width = Math.min(100, Math.max(0, ketercapaian)) + '%';
+
+      document.getElementById('aeePtNormalized').textContent = formatId(aeePtNormalized) + '%';
+      document.getElementById('idealProgressBar').style.width =
+        Math.min(100, Math.max(0, aeePtNormalized)) + '%';
+
+      saveState();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function copySummary() {
+      const periode = document.getElementById('periode').value;
+      const baseline = document.getElementById('baseline').value;
+      const target = document.getElementById('target').value;
+      const ifTotal = document.getElementById('ifTotal').value;
+      const ifLulus = document.getElementById('ifLulus').value;
+      const dkvTotal = document.getElementById('dkvTotal').value;
+      const dkvLulus = document.getElementById('dkvLulus').value;
+      const sumTotal = document.getElementById('sumTotal').textContent;
+      const sumLulus = document.getElementById('sumLulus').textContent;
+      const realisasi = document.getElementById('realisasiMain').textContent;
+      const status = document.getElementById('statusBadge').textContent;
+      const aeePt = document.getElementById('aeePtNormalized').textContent;
+
+      const text = [
+        `LAPORAN CAPAIAN IKU 1 (AEE PT) — PERIODE ${periode}`,
+        `Instansi: STT Muhammadiyah AR Fachruddin Bojonegoro`,
+        `--------------------------------------------------`,
+        `• S1 Informatika: ${ifLulus} lulus tepat waktu dari ${ifTotal} mahasiswa`,
+        `• S1 DKV: ${dkvLulus} lulus tepat waktu dari ${dkvTotal} mahasiswa`,
+        `• Total Gabungan S1: ${sumLulus} lulus tepat waktu dari ${sumTotal} mahasiswa`,
+        `--------------------------------------------------`,
+        `• Baseline: ${baseline}% | Target: ${target}%`,
+        `• Realisasi IKU 1: ${realisasi} (${status})`,
+        `• Skor AEE PT Ternormalisasi (vs Ideal 25%): ${aeePt}`
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Ringkasan laporan berhasil disalin!');
+      });
+    }
+
+    // Set tanggal otomatis untuk lembar cetak PDF
+    const today = new Date();
+    document.getElementById('printDate').textContent = today.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    loadState();
+    calculate();
+  </script>
+</body>
+</html>
