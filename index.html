@@ -540,7 +540,7 @@
       <div class="settings-grid">
         <div class="field">
           <label for="periode">Periode / Tahun Akademik</label>
-          <input type="text" id="periode" class="text-input" value="2025/2026" oninput="calculate()" />
+          <input type="text" id="periode" class="text-input" value="YYYY/YYYY" oninput="calculate()" />
         </div>
         <div class="field">
           <label for="baseline">Baseline (%)</label>
@@ -586,12 +586,12 @@
               </td>
               <td>Sarjana (S1) &bull; Ideal 25%</td>
               <td class="num">
-                <input type="number" id="ifTotal" class="table-input" min="0" step="1" value="140" oninput="calculate()" />
+                <input type="number" id="ifTotal" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
               </td>
               <td class="num">
-                <input type="number" id="ifLulus" class="table-input" min="0" step="1" value="25" oninput="calculate()" />
+                <input type="number" id="ifLulus" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
               </td>
-              <td class="num mono-val" id="ifRate">17,86%</td>
+              <td class="num mono-val" id="ifRate">00,00%</td>
             </tr>
             <tr>
               <td>
@@ -600,18 +600,18 @@
               </td>
               <td>Sarjana (S1) &bull; Ideal 25%</td>
               <td class="num">
-                <input type="number" id="dkvTotal" class="table-input" min="0" step="1" value="80" oninput="calculate()" />
+                <input type="number" id="dkvTotal" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
               </td>
               <td class="num">
-                <input type="number" id="dkvLulus" class="table-input" min="0" step="1" value="15" oninput="calculate()" />
+                <input type="number" id="dkvLulus" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
               </td>
-              <td class="num mono-val" id="dkvRate">18,75%</td>
+              <td class="num mono-val" id="dkvRate">00,00%</td>
             </tr>
             <tr class="total-row">
               <td colspan="2">Total Gabungan Institusi (1 Jenjang S1, n = 1)</td>
-              <td class="num mono-val" id="sumTotal">220</td>
-              <td class="num mono-val" id="sumLulus">40</td>
-              <td class="num mono-val" id="sumRate">18,18%</td>
+              <td class="num mono-val" id="sumTotal">0</td>
+              <td class="num mono-val" id="sumLulus">0</td>
+              <td class="num mono-val" id="sumRate">00,00%</td>
             </tr>
           </tbody>
         </table>
@@ -625,8 +625,8 @@
     <section class="metrics-grid">
       <div class="metric-card highlight">
         <div class="metric-label">Input Realisasi Manajemen Target</div>
-        <div class="metric-value" id="realisasiMain">18,18%</div>
-        <div class="metric-desc" id="deltaBaselineText">+2,18 poin % dari Baseline (16,00%)</div>
+        <div class="metric-value" id="realisasiMain">00,00%</div>
+        <div class="metric-desc" id="deltaBaselineText">+0,00 poin % dari Baseline (00,00%)</div>
         <div class="progress-track">
           <div class="progress-fill" id="targetProgressBar" style="width: 100%;"></div>
         </div>
