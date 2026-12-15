@@ -19,13 +19,14 @@
       --text-light: #64748b;
       --primary: #0f4c81;
       --primary-dark: #0a355c;
-      --primary-soft: #e0f2fe;
       --emerald: #059669;
       --emerald-soft: #d1fae5;
       --emerald-text: #065f46;
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --amber-text: #92400e;
+      --neutral-soft: #e2e8f0;
+      --neutral-text: #475569;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
@@ -387,6 +388,11 @@
       margin-bottom: 8px;
     }
 
+    .badge-neutral {
+      background: var(--neutral-soft);
+      color: var(--neutral-text);
+    }
+
     .badge-success {
       background: var(--emerald-soft);
       color: var(--emerald-text);
@@ -436,7 +442,7 @@
       margin-bottom: 4px;
     }
 
-    /* Print Signature Area (Hidden on screen, visible when printed) */
+    /* Print Signature Area */
     .print-signature {
       display: none;
       margin-top: 36px;
@@ -528,38 +534,38 @@
       </div>
     </header>
 
-    <!-- ACUAN MANAJEMEN TARGET -->
+    <!-- 1. ACUAN MANAJEMEN TARGET -->
     <section class="card">
       <div class="card-header">
         <div>
           <h2 class="card-title">1. Parameter Manajemen Target</h2>
-          <p class="card-subtitle">Sesuaikan periode pelaporan, nilai Baseline, dan Target institusi</p>
+          <p class="card-subtitle">Masukkan periode pelaporan, nilai Baseline, dan Target institusi</p>
         </div>
-        <button type="button" class="btn btn-outline no-print" onclick="resetDefaults()">Reset Contoh</button>
+        <button type="button" class="btn btn-outline no-print" onclick="resetToZero()">Reset Semua ke 0</button>
       </div>
       <div class="settings-grid">
         <div class="field">
           <label for="periode">Periode / Tahun Akademik</label>
-          <input type="text" id="periode" class="text-input" value="YYYY/YYYY" oninput="calculate()" />
+          <input type="text" id="periode" class="text-input" value="2025/2026" oninput="calculate()" />
         </div>
         <div class="field">
           <label for="baseline">Baseline (%)</label>
           <div class="input-wrap">
-            <input type="number" id="baseline" step="0.01" min="0" max="100" value="00.00" oninput="calculate()" />
+            <input type="number" id="baseline" step="0.01" min="0" max="100" value="0.00" onfocus="this.select()" oninput="calculate()" />
             <span class="unit-suffix">%</span>
           </div>
         </div>
         <div class="field">
           <label for="target">Target (%)</label>
           <div class="input-wrap">
-            <input type="number" id="target" step="0.01" min="0" max="100" value="00.00" oninput="calculate()" />
+            <input type="number" id="target" step="0.01" min="0" max="100" value="0.00" onfocus="this.select()" oninput="calculate()" />
             <span class="unit-suffix">%</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INPUT DATA PROGRAM STUDI -->
+    <!-- 2. INPUT DATA PROGRAM STUDI -->
     <section class="card">
       <div class="card-header">
         <div>
@@ -586,12 +592,12 @@
               </td>
               <td>Sarjana (S1) &bull; Ideal 25%</td>
               <td class="num">
-                <input type="number" id="ifTotal" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
+                <input type="number" id="ifTotal" class="table-input" min="0" step="1" value="0" onfocus="this.select()" oninput="calculate()" />
               </td>
               <td class="num">
-                <input type="number" id="ifLulus" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
+                <input type="number" id="ifLulus" class="table-input" min="0" step="1" value="0" onfocus="this.select()" oninput="calculate()" />
               </td>
-              <td class="num mono-val" id="ifRate">00,00%</td>
+              <td class="num mono-val" id="ifRate">0,00%</td>
             </tr>
             <tr>
               <td>
@@ -600,18 +606,18 @@
               </td>
               <td>Sarjana (S1) &bull; Ideal 25%</td>
               <td class="num">
-                <input type="number" id="dkvTotal" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
+                <input type="number" id="dkvTotal" class="table-input" min="0" step="1" value="0" onfocus="this.select()" oninput="calculate()" />
               </td>
               <td class="num">
-                <input type="number" id="dkvLulus" class="table-input" min="0" step="1" value="0" oninput="calculate()" />
+                <input type="number" id="dkvLulus" class="table-input" min="0" step="1" value="0" onfocus="this.select()" oninput="calculate()" />
               </td>
-              <td class="num mono-val" id="dkvRate">00,00%</td>
+              <td class="num mono-val" id="dkvRate">0,00%</td>
             </tr>
             <tr class="total-row">
               <td colspan="2">Total Gabungan Institusi (1 Jenjang S1, n = 1)</td>
               <td class="num mono-val" id="sumTotal">0</td>
               <td class="num mono-val" id="sumLulus">0</td>
-              <td class="num mono-val" id="sumRate">00,00%</td>
+              <td class="num mono-val" id="sumRate">0,00%</td>
             </tr>
           </tbody>
         </table>
@@ -625,26 +631,26 @@
     <section class="metrics-grid">
       <div class="metric-card highlight">
         <div class="metric-label">Input Realisasi Manajemen Target</div>
-        <div class="metric-value" id="realisasiMain">00,00%</div>
-        <div class="metric-desc" id="deltaBaselineText">+0,00 poin % dari Baseline (00,00%)</div>
+        <div class="metric-value" id="realisasiMain">0,00%</div>
+        <div class="metric-desc" id="deltaBaselineText">+0,00 poin % dari Baseline (0,00%)</div>
         <div class="progress-track">
-          <div class="progress-fill" id="targetProgressBar" style="width: 100%;"></div>
+          <div class="progress-fill" id="targetProgressBar" style="width: 0%;"></div>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">Status Ketercapaian Target</div>
-        <div id="statusBadge" class="badge-status badge-success">TERCAPAI</div>
-        <div class="metric-value" id="ketercapaianPct">101,01%</div>
-        <div class="metric-desc" id="targetCompareText">Realisasi 18,18% vs Target 18,00%</div>
+        <div id="statusBadge" class="badge-status badge-neutral">BELUM ADA DATA</div>
+        <div class="metric-value" id="ketercapaianPct">0,00%</div>
+        <div class="metric-desc" id="targetCompareText">Realisasi 0,00% vs Target 0,00%</div>
       </div>
 
       <div class="metric-card">
         <div class="metric-label">Skor AEE PT (vs AEE Ideal S1 25%)</div>
-        <div class="metric-value" id="aeePtNormalized">72,73%</div>
+        <div class="metric-value" id="aeePtNormalized">0,00%</div>
         <div class="metric-desc">Normalisasi tingkat pencapaian jenjang S1 (n = 1)</div>
         <div class="progress-track">
-          <div class="progress-fill" id="idealProgressBar" style="width: 72.73%; background: #059669;"></div>
+          <div class="progress-fill" id="idealProgressBar" style="width: 0%; background: #059669;"></div>
         </div>
       </div>
     </section>
@@ -673,8 +679,6 @@
   <div id="toast" class="toast">Ringkasan berhasil disalin ke clipboard</div>
 
   <script>
-    const STORAGE_KEY = 'sttm_arf_iku1_data_v1';
-
     function formatId(num) {
       return num.toLocaleString('id-ID', {
         minimumFractionDigits: 2,
@@ -682,47 +686,15 @@
       });
     }
 
-    function saveState() {
-      const state = {
-        periode: document.getElementById('periode').value,
-        baseline: document.getElementById('baseline').value,
-        target: document.getElementById('target').value,
-        ifTotal: document.getElementById('ifTotal').value,
-        ifLulus: document.getElementById('ifLulus').value,
-        dkvTotal: document.getElementById('dkvTotal').value,
-        dkvLulus: document.getElementById('dkvLulus').value
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return;
-      try {
-        const state = JSON.parse(saved);
-        if (state.periode !== undefined) document.getElementById('periode').value = state.periode;
-        if (state.baseline !== undefined) document.getElementById('baseline').value = state.baseline;
-        if (state.target !== undefined) document.getElementById('target').value = state.target;
-        if (state.ifTotal !== undefined) document.getElementById('ifTotal').value = state.ifTotal;
-        if (state.ifLulus !== undefined) document.getElementById('ifLulus').value = state.ifLulus;
-        if (state.dkvTotal !== undefined) document.getElementById('dkvTotal').value = state.dkvTotal;
-        if (state.dkvLulus !== undefined) document.getElementById('dkvLulus').value = state.dkvLulus;
-      } catch (e) {
-        console.error('Gagal memuat data tersimpan:', e);
-      }
-    }
-
-    function resetDefaults() {
-      localStorage.removeItem(STORAGE_KEY);
-      document.getElementById('periode').value = 'YYYY/YYYY';
-      document.getElementById('baseline').value = '00.00';
-      document.getElementById('target').value = '00.00';
+    function resetToZero() {
+      document.getElementById('baseline').value = '0.00';
+      document.getElementById('target').value = '0.00';
       document.getElementById('ifTotal').value = '0';
       document.getElementById('ifLulus').value = '0';
       document.getElementById('dkvTotal').value = '0';
       document.getElementById('dkvLulus').value = '0';
       calculate();
-      showToast('Data dikembalikan ke contoh awal');
+      showToast('Semua nilai berhasil diatur ulang ke 0');
     }
 
     function calculate() {
@@ -739,7 +711,6 @@
       const dkvTotal = Math.max(0, parseInt(dkvTotalInput.value, 10) || 0);
       const dkvLulus = Math.max(0, parseInt(dkvLulusInput.value, 10) || 0);
 
-      // Validasi lulusan tidak melebihi total mahasiswa
       const invalidIf = ifLulus > ifTotal;
       const invalidDkv = dkvLulus > dkvTotal;
       ifLulusInput.classList.toggle('invalid', invalidIf);
@@ -756,14 +727,12 @@
       const ketercapaian = target > 0 ? (aeeRealisasi / target) * 100 : 0;
       const deltaBaseline = aeeRealisasi - baseline;
 
-      // Update tabel
       document.getElementById('ifRate').textContent = formatId(ifRate) + '%';
       document.getElementById('dkvRate').textContent = formatId(dkvRate) + '%';
       document.getElementById('sumTotal').textContent = sumTotal.toLocaleString('id-ID');
       document.getElementById('sumLulus').textContent = sumLulus.toLocaleString('id-ID');
       document.getElementById('sumRate').textContent = formatId(aeeRealisasi) + '%';
 
-      // Update kartu metrik
       document.getElementById('realisasiMain').textContent = formatId(aeeRealisasi) + '%';
       const sign = deltaBaseline >= 0 ? '+' : '';
       document.getElementById('deltaBaselineText').textContent =
@@ -771,9 +740,12 @@
 
       const statusBadge = document.getElementById('statusBadge');
       const targetBar = document.getElementById('targetProgressBar');
-      const isAchieved = sumTotal > 0 && aeeRealisasi >= target;
 
-      if (isAchieved) {
+      if (sumTotal === 0) {
+        statusBadge.textContent = 'BELUM ADA DATA';
+        statusBadge.className = 'badge-status badge-neutral';
+        targetBar.style.backgroundColor = '#0f4c81';
+      } else if (aeeRealisasi >= target) {
         statusBadge.textContent = 'TERCAPAI';
         statusBadge.className = 'badge-status badge-success';
         targetBar.style.backgroundColor = '#059669';
@@ -792,8 +764,6 @@
       document.getElementById('aeePtNormalized').textContent = formatId(aeePtNormalized) + '%';
       document.getElementById('idealProgressBar').style.width =
         Math.min(100, Math.max(0, aeePtNormalized)) + '%';
-
-      saveState();
     }
 
     function showToast(msg) {
@@ -805,12 +775,12 @@
 
     function copySummary() {
       const periode = document.getElementById('periode').value;
-      const baseline = document.getElementById('baseline').value;
-      const target = document.getElementById('target').value;
-      const ifTotal = document.getElementById('ifTotal').value;
-      const ifLulus = document.getElementById('ifLulus').value;
-      const dkvTotal = document.getElementById('dkvTotal').value;
-      const dkvLulus = document.getElementById('dkvLulus').value;
+      const baseline = formatId(parseFloat(document.getElementById('baseline').value) || 0);
+      const target = formatId(parseFloat(document.getElementById('target').value) || 0);
+      const ifTotal = document.getElementById('ifTotal').value || '0';
+      const ifLulus = document.getElementById('ifLulus').value || '0';
+      const dkvTotal = document.getElementById('dkvTotal').value || '0';
+      const dkvLulus = document.getElementById('dkvLulus').value || '0';
       const sumTotal = document.getElementById('sumTotal').textContent;
       const sumLulus = document.getElementById('sumLulus').textContent;
       const realisasi = document.getElementById('realisasiMain').textContent;
@@ -835,7 +805,6 @@
       });
     }
 
-    // Set tanggal otomatis untuk lembar cetak PDF
     const today = new Date();
     document.getElementById('printDate').textContent = today.toLocaleDateString('id-ID', {
       day: 'numeric',
@@ -843,7 +812,10 @@
       year: 'numeric'
     });
 
-    loadState();
+    // Bersihkan sisa cache lama bila ada dan jalankan perhitungan awal (0)
+    localStorage.removeItem('sttm_arf_iku1_data_v1');
+    localStorage.removeItem('sttm_arf_iku1_data_v2');
+    localStorage.removeItem('sttm_arf_iku1_clean_v1');
     calculate();
   </script>
 </body>
